@@ -1,0 +1,5 @@
+- insert:
+    - id: ustc-classrooms
+      name: dsh-ustc-classrooms
+    - id: ustc-classrooms-mcp
+      name: dsh-ustc-classrooms/mcp-host

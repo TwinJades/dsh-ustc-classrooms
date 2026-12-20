@@ -1,0 +1,54 @@
+{
+  "name": "dsh-ustc-classrooms",
+  "version": "0.1.0",
+  "description": "中国科大空闲教室查询插件：按校区与时间查询公开教室使用记录，可选避开个人课表冲突并支持离线课表导入",
+  "author": "TwinJades",
+  "homepage": "https://github.com/TwinJades/dsh-ustc-classrooms#readme",
+  "bugs": {
+    "url": "https://github.com/TwinJades/dsh-ustc-classrooms/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TwinJades/dsh-ustc-classrooms.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0",
+    "dsh": ">=0.2.2-rc.2 <0.3.0 || >=0.3.0-rc.1 <0.4.0"
+  },
+  "exports": {
+    ".": "./src/host.mjs",
+    "./mcp-host": "./src/mcp-host.mjs",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "src/*.mjs",
+    "lib/client.js",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "npm run build",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}
